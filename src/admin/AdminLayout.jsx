@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -9,20 +10,37 @@ import {
   Bell,
   ArrowLeftRight,
   RotateCcw,
+  Menu,
+  X,
 } from "lucide-react";
 import { getRequests, resetDemoData } from "../data/artisanStore";
 import LanguageSwitcher from "../components/LanguageSwitcher";
 import { useLanguage } from "../i18n/LanguageContext";
+
+const SIDEBAR_STORAGE_KEY = "artisan-story-admin-sidebar-collapsed";
 
 function AdminLayout({ breadcrumb, children, onDataReset }) {
   const navigate = useNavigate();
   const { t } = useLanguage();
   const al = t.adminLayout;
   const c = t.common;
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem(SIDEBAR_STORAGE_KEY) === "true";
+    } catch {
+      return false;
+    }
+  });
 
   const pendingCount = getRequests().filter(
     (r) => r.status === "Pending"
   ).length;
+
+  const toggleSidebar = () => {
+    const nextCollapsed = !sidebarCollapsed;
+    localStorage.setItem(SIDEBAR_STORAGE_KEY, String(nextCollapsed));
+    setSidebarCollapsed(nextCollapsed);
+  };
 
   const handleResetDemo = () => {
     if (window.confirm(al.resetConfirm)) {
@@ -36,29 +54,57 @@ function AdminLayout({ breadcrumb, children, onDataReset }) {
   };
 
   return (
-    <div className="app-layout">
+    <div className={`app-layout ${sidebarCollapsed ? "sidebar-collapsed" : ""}`}>
       <aside className="sidebar no-print">
-        <Link to="/admin" className="brand">
-          <div className="brand-icon">
-            <Leaf size={23} />
-          </div>
+        <div className="sidebar-header">
+          <Link
+            to="/admin"
+            className="brand"
+            title={`${c.brandTop} ${c.brandBottom}`}
+          >
+            <div className="brand-icon">
+              <Leaf size={23} />
+            </div>
 
-          <div>
-            <h2>
-              {c.brandTop}
-              <span>{c.brandBottom}</span>
-            </h2>
-            <p>{al.subtitle}</p>
-          </div>
-        </Link>
+            <div>
+              <h2>
+                {c.brandTop}
+                <span>{c.brandBottom}</span>
+              </h2>
+              <p>{al.subtitle}</p>
+            </div>
+          </Link>
+
+          <button
+            type="button"
+            className="sidebar-toggle"
+            onClick={toggleSidebar}
+            aria-label={
+              sidebarCollapsed
+                ? al.expandSidebar || "Expand sidebar"
+                : al.collapseSidebar || "Collapse sidebar"
+            }
+            aria-expanded={!sidebarCollapsed}
+            aria-controls="admin-navigation"
+            title={
+              sidebarCollapsed
+                ? al.expandSidebar || "Expand sidebar"
+                : al.collapseSidebar || "Collapse sidebar"
+            }
+          >
+            {sidebarCollapsed ? <Menu size={21} /> : <X size={20} />}
+          </button>
+        </div>
 
         <div className="sidebar-section">
           <p className="sidebar-label">{al.sectionLabel}</p>
 
-          <nav className="navigation">
+          <nav className="navigation" id="admin-navigation">
             <NavLink
               to="/admin"
               end
+              aria-label={al.dashboard}
+              title={al.dashboard}
               className={({ isActive }) =>
                 `nav-link ${isActive ? "active" : ""}`
               }
@@ -69,6 +115,8 @@ function AdminLayout({ breadcrumb, children, onDataReset }) {
 
             <NavLink
               to="/admin/analytics"
+              aria-label={al.analysis || "Analysis"}
+              title={al.analysis || "Analysis"}
               className={({ isActive }) =>
                 `nav-link ${isActive ? "active" : ""}`
               }
@@ -79,6 +127,8 @@ function AdminLayout({ breadcrumb, children, onDataReset }) {
 
             <NavLink
               to="/admin/artisans"
+              aria-label={al.artisans}
+              title={al.artisans}
               className={({ isActive }) => {
                 // Keep Artisans active on /admin/artisans/:id, but NOT on /admin/artisans/new
                 const path = window.location.pathname;
@@ -93,6 +143,8 @@ function AdminLayout({ breadcrumb, children, onDataReset }) {
 
             <NavLink
               to="/admin/approvals"
+              aria-label={al.approvals}
+              title={al.approvals}
               className={({ isActive }) =>
                 `nav-link ${isActive ? "active" : ""}`
               }
@@ -106,6 +158,8 @@ function AdminLayout({ breadcrumb, children, onDataReset }) {
 
             <NavLink
               to="/admin/artisans/new"
+              aria-label={al.addArtisan}
+              title={al.addArtisan}
               className={({ isActive }) =>
                 `nav-link ${isActive ? "active" : ""}`
               }
@@ -117,7 +171,12 @@ function AdminLayout({ breadcrumb, children, onDataReset }) {
         </div>
 
         <div className="sidebar-bottom">
-          <Link to="/portal" className="nav-link">
+          <Link
+            to="/portal"
+            className="nav-link"
+            aria-label={al.artisanPortal}
+            title={al.artisanPortal}
+          >
             <ArrowLeftRight size={19} />
             <span>{al.artisanPortal}</span>
           </Link>
@@ -126,6 +185,8 @@ function AdminLayout({ breadcrumb, children, onDataReset }) {
             type="button"
             onClick={handleResetDemo}
             className="nav-link nav-button"
+            aria-label={al.resetDemo}
+            title={al.resetDemo}
           >
             <RotateCcw size={18} />
             <span>{al.resetDemo}</span>
