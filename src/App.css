@@ -1016,6 +1016,11 @@ tbody tr:last-child td {
   gap: 18px;
 }
 
+.artisan-registration-form,
+.artisan-registration-form * {
+  border-radius: 0;
+}
+
 .form-grid-two {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

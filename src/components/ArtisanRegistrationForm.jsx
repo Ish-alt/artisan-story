@@ -71,7 +71,7 @@ function ArtisanRegistrationForm({
       : af.savePortal;
 
   return (
-    <form className="story-form" onSubmit={handleSubmit}>
+    <form className="story-form artisan-registration-form" onSubmit={handleSubmit}>
       {error && <div className="form-alert error">{error}</div>}
 
       <div className="form-grid-two">
