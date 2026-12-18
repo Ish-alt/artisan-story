@@ -322,7 +322,7 @@ function Dashboard() {
               {categoryStats.map(([category, stat]) => {
                 const color =
                   analytics.categoryTable.find((d) => d.category === category)
-                    ?.color || "#b76545";
+                    ?.color || "var(--palette-deep-ocean)";
                 const share = items.length
                   ? Math.round((stat.items / items.length) * 100)
                   : 0;

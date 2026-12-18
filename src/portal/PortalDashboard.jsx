@@ -133,7 +133,7 @@ function PortalDashboard() {
                       <Link
                         to={`/portal/products/${product.id}`}
                         className="text-button"
-                        style={{ color: "#49352b", fontSize: 13 }}
+                        style={{ color: "var(--palette-deep-ocean)", fontSize: 13 }}
                       >
                         <strong>
                           {product.id} · {field(product, "name")}

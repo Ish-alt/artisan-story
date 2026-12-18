@@ -31,7 +31,7 @@ function PublicArtisanProfile() {
       <div className="story-shell">
         <header className="story-topbar">
           <Link to="/portal" className="portal-brand">
-            <Leaf size={24} color="#B76545" />
+            <Leaf size={24} color="var(--palette-deep-ocean)" />
             <strong>
               {c.brandTop}
               <span>{c.brandBottom}</span>
@@ -64,7 +64,7 @@ function PublicArtisanProfile() {
     <div className="story-shell">
       <header className="story-topbar">
         <Link to="/portal" className="portal-brand">
-          <Leaf size={24} color="#B76545" />
+          <Leaf size={24} color="var(--palette-deep-ocean)" />
           <strong>
             {c.brandTop}
             <span>{c.brandBottom}</span>

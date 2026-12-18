@@ -7,7 +7,7 @@ function PortalHeader() {
   return (
     <header className="portal-header">
       <Link to="/portal" className="portal-brand">
-        <Leaf size={26} color="#B76545" />
+        <Leaf size={26} color="var(--palette-deep-ocean)" />
         <strong>
           artisan<span>story</span>
         </strong>

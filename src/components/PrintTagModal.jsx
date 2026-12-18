@@ -10,6 +10,7 @@ import {
   Palette,
 } from "lucide-react";
 import { getItemPublicUrl } from "../data/artisanStore";
+import { PALETTE } from "../data/palette";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useLanguage } from "../i18n/LanguageContext";
 import { getLanguageMeta, isEthiopicLang } from "../i18n/languages";
@@ -28,12 +29,11 @@ import {
 } from "../utils/amharicTranslate";
 
 const INK_COLOR_OPTIONS = [
-  { id: "forest", label: "Forest Ink", hex: "#1f2e1f" },
-  { id: "espresso", label: "Espresso", hex: "#3b2416" },
-  { id: "terracotta", label: "Terracotta", hex: "#9c4221" },
-  { id: "charcoal", label: "Charcoal", hex: "#1c1c1e" },
-  { id: "indigo", label: "Indigo", hex: "#1e3a5f" },
-  { id: "burgundy", label: "Burgundy", hex: "#6b1d2f" },
+  { id: "deep-ocean", label: "Deep Ocean", hex: PALETTE.deepOcean },
+  { id: "ocean", label: "Ocean Blue", hex: PALETTE.ocean },
+  { id: "teal", label: "Ocean Teal", hex: PALETTE.teal },
+  { id: "sky", label: "Clear Sky", hex: PALETTE.sky },
+  { id: "aqua", label: "Bright Aqua", hex: PALETTE.aqua },
 ];
 
 function resolveTagCopy({ product, artisan, lang, autoTranslations }) {
@@ -250,7 +250,7 @@ function drawChamferedCutAndHole(
   ctx.closePath();
 
   if (!isTransparent) {
-    ctx.fillStyle = "#dfc8a7";
+    ctx.fillStyle = PALETTE.cloud;
     ctx.fill();
   }
 
@@ -299,7 +299,7 @@ function drawChamferedCutAndHole(
   ctx.restore();
 }
 
-function BotanicalSprig({ color = "#1f2e1f" }) {
+function BotanicalSprig({ color = PALETTE.deepOcean }) {
   return (
     <svg
       width="28"
@@ -421,7 +421,7 @@ function PrintTagModal({ tags = [], onClose }) {
   const [langOverride, setLangOverride] = useState(null); // null -> follows systemLang
   const langMode = langOverride || systemLang;
   const [showBothLangs, setShowBothLangs] = useState(false);
-  const [inkColorId, setInkColorId] = useState("forest");
+  const [inkColorId, setInkColorId] = useState("deep-ocean");
   const [autoTranslations, setAutoTranslations] = useState({
     products: {},
     artisans: {},
@@ -625,7 +625,7 @@ function PrintTagModal({ tags = [], onClose }) {
                 <QRCodeCanvas
                   value={publicUrl}
                   size={76}
-                  bgColor={isTransparent ? "transparent" : "#dfc8a7"}
+                  bgColor={isTransparent ? "transparent" : PALETTE.cloud}
                   fgColor={inkHex}
                   level="M"
                 />
@@ -776,7 +776,7 @@ function PrintTagModal({ tags = [], onClose }) {
     ctx.scale(scale, scale);
 
     if (!isTransparent) {
-      ctx.fillStyle = "#F7F3EB";
+      ctx.fillStyle = PALETTE.cloud;
       ctx.fillRect(0, 0, width, height);
     }
 

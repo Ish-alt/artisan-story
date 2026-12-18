@@ -120,7 +120,7 @@ function ProductStoryPage() {
       <div className="story-shell">
         <header className="story-topbar">
           <div className="portal-brand">
-            <Leaf size={24} color="#B76545" />
+            <Leaf size={24} color="var(--palette-deep-ocean)" />
             <strong>
               {c.brandTop}
               <span>{c.brandBottom}</span>
@@ -130,7 +130,7 @@ function ProductStoryPage() {
         </header>
 
         <main className="story-not-found">
-          <QrCode size={42} color="#B76545" />
+          <QrCode size={42} color="var(--palette-teal)" />
           <h1>{sp.notFoundTitle}</h1>
           <p>
             {sp.notFoundSub1} <strong>{itemId || "QR"}</strong> {sp.notFoundSub2}
@@ -172,7 +172,7 @@ function ProductStoryPage() {
     <div className="story-shell">
       <header className="story-topbar">
         <div className="portal-brand">
-          <Leaf size={24} color="#B76545" />
+          <Leaf size={24} color="var(--palette-deep-ocean)" />
           <strong>
             {c.brandTop}
             <span>{c.brandBottom}</span>

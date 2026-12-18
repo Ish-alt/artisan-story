@@ -1,15 +1,27 @@
 html {
   min-width: 320px;
   min-height: 100%;
-  background: #f7f3eb;
+  background:
+    linear-gradient(
+      135deg,
+      var(--palette-clear-sky),
+      var(--palette-cloud) 58%,
+      var(--color-aqua-soft)
+    );
 }
 
 body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  background: #f7f3eb;
-  color: #49352b;
+  background:
+    linear-gradient(
+      135deg,
+      var(--palette-clear-sky),
+      var(--palette-cloud) 58%,
+      var(--color-aqua-soft)
+    );
+  color: var(--palette-deep-ocean);
   font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 

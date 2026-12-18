@@ -116,21 +116,21 @@ function PortalHome() {
 
         <section className="landing-value-band">
           <div className="value-band-item">
-            <ShieldCheck size={22} color="#65745A" />
+            <ShieldCheck size={22} color="var(--palette-deep-ocean)" />
             <div>
               <strong>{h.val1Title}</strong>
               <p>{h.val1Desc}</p>
             </div>
           </div>
           <div className="value-band-item">
-            <QrCode size={22} color="#B76545" />
+            <QrCode size={22} color="var(--palette-teal)" />
             <div>
               <strong>{h.val2Title}</strong>
               <p>{h.val2Desc}</p>
             </div>
           </div>
           <div className="value-band-item">
-            <Leaf size={22} color="#65745A" />
+            <Leaf size={22} color="var(--palette-aqua)" />
             <div>
               <strong>{h.val3Title}</strong>
               <p>{h.val3Desc}</p>

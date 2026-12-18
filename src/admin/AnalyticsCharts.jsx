@@ -13,13 +13,14 @@ import {
   LabelList,
 } from "recharts";
 import { CHART_COLORS } from "../data/analytics";
+import { PALETTE } from "../data/palette";
 
 const tooltipStyle = {
-  background: "#fffdf9",
-  border: "1px solid #e6dac9",
+  background: "var(--color-surface)",
+  border: "1px solid var(--color-ocean-border)",
   fontSize: 12,
-  color: "#49352b",
-  boxShadow: "0 8px 24px rgba(73,53,43,0.12)",
+  color: PALETTE.deepOcean,
+  boxShadow: "0 8px 24px rgba(8,47,73,0.12)",
 };
 
 export function ChartCard({ title, sub, action, children, className = "" }) {
@@ -68,7 +69,7 @@ export function DonutChart({ data, centerValue, centerLabel, emptyLabel, height 
               innerRadius="62%"
               outerRadius="88%"
               paddingAngle={2}
-              stroke="#fffdf9"
+              stroke={PALETTE.cloud}
               strokeWidth={2}
             >
               {data.map((entry, i) => (
@@ -108,15 +109,15 @@ export function CategoryItemsBar({ data, labelOf, emptyLabel, height = 260 }) {
     <div style={{ height }}>
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={rows} layout="vertical" margin={{ top: 4, right: 36, bottom: 4, left: 8 }} barCategoryGap="22%">
-          <CartesianGrid horizontal={false} stroke="#efe7db" />
-          <XAxis type="number" allowDecimals={false} tick={{ fill: "#9e8f82", fontSize: 11 }} axisLine={false} tickLine={false} />
-          <YAxis type="category" dataKey="name" width={118} tick={{ fill: "#49352b", fontSize: 11 }} axisLine={false} tickLine={false} />
-          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "#faf3e9" }} formatter={(value, name) => [value, name]} />
+          <CartesianGrid horizontal={false} stroke="var(--color-ocean-border)" />
+          <XAxis type="number" allowDecimals={false} tick={{ fill: "var(--color-ocean-muted)", fontSize: 11 }} axisLine={false} tickLine={false} />
+          <YAxis type="category" dataKey="name" width={118} tick={{ fill: PALETTE.deepOcean, fontSize: 11 }} axisLine={false} tickLine={false} />
+          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--color-ocean-soft)" }} formatter={(value, name) => [value, name]} />
           <Bar dataKey="items" radius={[0, 6, 6, 0]} maxBarSize={26}>
             {rows.map((r) => (
               <Cell key={r.name} fill={r.fill} />
             ))}
-            <LabelList dataKey="items" position="right" fill="#77685d" fontSize={11} fontWeight={600} />
+            <LabelList dataKey="items" position="right" fill="var(--color-ocean-muted)" fontSize={11} fontWeight={600} />
           </Bar>
         </BarChart>
       </ResponsiveContainer>
@@ -131,14 +132,14 @@ export function TimelineBarChart({ data, labels, emptyLabel, height = 260 }) {
     <div style={{ height }}>
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 12, right: 10, bottom: 4, left: -12 }} barCategoryGap="28%">
-          <CartesianGrid vertical={false} stroke="#efe7db" />
-          <XAxis dataKey="label" tick={{ fill: "#77685d", fontSize: 11 }} axisLine={false} tickLine={false} />
-          <YAxis allowDecimals={false} tick={{ fill: "#9e8f82", fontSize: 11 }} axisLine={false} tickLine={false} />
-          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "#faf3e9" }} />
+          <CartesianGrid vertical={false} stroke="var(--color-ocean-border)" />
+          <XAxis dataKey="label" tick={{ fill: "var(--color-ocean-muted)", fontSize: 11 }} axisLine={false} tickLine={false} />
+          <YAxis allowDecimals={false} tick={{ fill: "var(--color-ocean-muted)", fontSize: 11 }} axisLine={false} tickLine={false} />
+          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--color-ocean-soft)" }} />
           <Legend wrapperStyle={{ fontSize: 12, paddingTop: 8 }} iconType="circle" iconSize={9} />
-          <Bar dataKey="artisans" name={labels.artisans} fill="#49352b" radius={[5, 5, 0, 0]} maxBarSize={22} />
-          <Bar dataKey="products" name={labels.products} fill="#b76545" radius={[5, 5, 0, 0]} maxBarSize={22} />
-          <Bar dataKey="items" name={labels.items} fill="#65745a" radius={[5, 5, 0, 0]} maxBarSize={22} />
+          <Bar dataKey="artisans" name={labels.artisans} fill={PALETTE.deepOcean} radius={[5, 5, 0, 0]} maxBarSize={22} />
+          <Bar dataKey="products" name={labels.products} fill={PALETTE.teal} radius={[5, 5, 0, 0]} maxBarSize={22} />
+          <Bar dataKey="items" name={labels.items} fill={PALETTE.aqua} radius={[5, 5, 0, 0]} maxBarSize={22} />
         </BarChart>
       </ResponsiveContainer>
     </div>
@@ -150,7 +151,7 @@ export function HorizontalBar({
   dataKey = "items",
   height = 260,
   emptyLabel,
-  color = "#b76545",
+  color = PALETTE.teal,
   nameOf = (d) => d.name,
   subOf = null,
 }) {
@@ -165,15 +166,15 @@ export function HorizontalBar({
     <div style={{ height }}>
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={rows} layout="vertical" margin={{ top: 4, right: 36, bottom: 4, left: 8 }} barCategoryGap="22%">
-          <CartesianGrid horizontal={false} stroke="#efe7db" />
-          <XAxis type="number" allowDecimals={false} tick={{ fill: "#9e8f82", fontSize: 11 }} axisLine={false} tickLine={false} />
-          <YAxis type="category" dataKey="name" width={150} tick={{ fill: "#49352b", fontSize: 11 }} axisLine={false} tickLine={false} />
-          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "#faf3e9" }} />
+          <CartesianGrid horizontal={false} stroke="var(--color-ocean-border)" />
+          <XAxis type="number" allowDecimals={false} tick={{ fill: "var(--color-ocean-muted)", fontSize: 11 }} axisLine={false} tickLine={false} />
+          <YAxis type="category" dataKey="name" width={150} tick={{ fill: PALETTE.deepOcean, fontSize: 11 }} axisLine={false} tickLine={false} />
+          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--color-ocean-soft)" }} />
           <Bar dataKey="value" radius={[0, 6, 6, 0]} maxBarSize={24}>
             {rows.map((r) => (
               <Cell key={r.name} fill={r.fill} />
             ))}
-            <LabelList dataKey="value" position="right" fill="#77685d" fontSize={11} fontWeight={600} />
+            <LabelList dataKey="value" position="right" fill="var(--color-ocean-muted)" fontSize={11} fontWeight={600} />
           </Bar>
         </BarChart>
       </ResponsiveContainer>
@@ -187,14 +188,14 @@ export function RequestStackedBar({ data, labels, emptyLabel, height = 260 }) {
     <div style={{ height }}>
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 12, right: 10, bottom: 4, left: -12 }} barCategoryGap="30%">
-          <CartesianGrid vertical={false} stroke="#efe7db" />
-          <XAxis dataKey="type" tick={{ fill: "#49352b", fontSize: 11 }} axisLine={false} tickLine={false} interval={0} />
-          <YAxis allowDecimals={false} tick={{ fill: "#9e8f82", fontSize: 11 }} axisLine={false} tickLine={false} />
-          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "#faf3e9" }} />
+          <CartesianGrid vertical={false} stroke="var(--color-ocean-border)" />
+          <XAxis dataKey="type" tick={{ fill: PALETTE.deepOcean, fontSize: 11 }} axisLine={false} tickLine={false} interval={0} />
+          <YAxis allowDecimals={false} tick={{ fill: "var(--color-ocean-muted)", fontSize: 11 }} axisLine={false} tickLine={false} />
+          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--color-ocean-soft)" }} />
           <Legend wrapperStyle={{ fontSize: 12, paddingTop: 8 }} iconType="circle" iconSize={9} />
-          <Bar dataKey="Approved" name={labels.Approved} stackId="req" fill="#65745a" maxBarSize={44} />
-          <Bar dataKey="Pending" name={labels.Pending} stackId="req" fill="#c19a3d" maxBarSize={44} />
-          <Bar dataKey="Rejected" name={labels.Rejected} stackId="req" fill="#b04a3a" radius={[5, 5, 0, 0]} maxBarSize={44} />
+          <Bar dataKey="Approved" name={labels.Approved} stackId="req" fill={PALETTE.deepOcean} maxBarSize={44} />
+          <Bar dataKey="Pending" name={labels.Pending} stackId="req" fill={PALETTE.sky} maxBarSize={44} />
+          <Bar dataKey="Rejected" name={labels.Rejected} stackId="req" fill={PALETTE.danger} radius={[5, 5, 0, 0]} maxBarSize={44} />
         </BarChart>
       </ResponsiveContainer>
     </div>
@@ -207,15 +208,15 @@ export function SingleBar({ data, emptyLabel, height = 240 }) {
     <div style={{ height }}>
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 12, right: 10, bottom: 4, left: -12 }} barCategoryGap="30%">
-          <CartesianGrid vertical={false} stroke="#efe7db" />
-          <XAxis dataKey="name" tick={{ fill: "#49352b", fontSize: 11 }} axisLine={false} tickLine={false} interval={0} />
-          <YAxis allowDecimals={false} tick={{ fill: "#9e8f82", fontSize: 11 }} axisLine={false} tickLine={false} />
-          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "#faf3e9" }} />
+          <CartesianGrid vertical={false} stroke="var(--color-ocean-border)" />
+          <XAxis dataKey="name" tick={{ fill: PALETTE.deepOcean, fontSize: 11 }} axisLine={false} tickLine={false} interval={0} />
+          <YAxis allowDecimals={false} tick={{ fill: "var(--color-ocean-muted)", fontSize: 11 }} axisLine={false} tickLine={false} />
+          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--color-ocean-soft)" }} />
           <Bar dataKey="value" radius={[6, 6, 0, 0]} maxBarSize={52}>
             {data.map((d) => (
-              <Cell key={d.name} fill={d.color || "#b76545"} />
+              <Cell key={d.name} fill={d.color || PALETTE.teal} />
             ))}
-            <LabelList dataKey="value" position="top" fill="#77685d" fontSize={11} fontWeight={700} />
+            <LabelList dataKey="value" position="top" fill="var(--color-ocean-muted)" fontSize={11} fontWeight={700} />
           </Bar>
         </BarChart>
       </ResponsiveContainer>

@@ -1,33 +1,31 @@
 import { CRAFT_CATEGORIES, ITEM_STATUSES } from "./artisanStore";
+import { PALETTE } from "./palette";
 
 export const CHART_COLORS = [
-  "#b76545",
-  "#65745a",
-  "#c19a3d",
-  "#49352b",
-  "#4f7a73",
-  "#7d4a5a",
-  "#9aa87f",
-  "#d08c60",
+  PALETTE.deepOcean,
+  PALETTE.teal,
+  PALETTE.sky,
+  PALETTE.aqua,
+  PALETTE.ocean,
 ];
 
 export const ARTISAN_STATUS_COLORS = {
-  Approved: "#65745a",
-  Pending: "#c19a3d",
-  Rejected: "#b04a3a",
+  Approved: PALETTE.deepOcean,
+  Pending: PALETTE.sky,
+  Rejected: PALETTE.danger,
 };
 
 export const ITEM_STATUS_COLORS = {
-  Active: "#65745a",
-  Tagged: "#4f7a73",
-  "In Gallery": "#c19a3d",
-  Sold: "#49352b",
-  Archived: "#b3a294",
+  Active: PALETTE.deepOcean,
+  Tagged: PALETTE.teal,
+  "In Gallery": PALETTE.sky,
+  Sold: PALETTE.danger,
+  Archived: PALETTE.aqua,
 };
 
 export const SOURCE_COLORS = {
-  "Artisan Portal": "#b76545",
-  "ETTE Admin": "#65745a",
+  "Artisan Portal": PALETTE.deepOcean,
+  "ETTE Admin": PALETTE.teal,
 };
 
 export const RANGE_OPTIONS = [

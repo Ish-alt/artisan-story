@@ -79,7 +79,7 @@ function Registration() {
 
         {filtered.length === 0 ? (
           <div className="empty-state-card">
-            <Clock size={28} color="#9e8f82" />
+            <Clock size={28} color="var(--color-ocean-muted)" />
             <h3>{ap.emptyTitle}</h3>
             <p>{ap.emptySub}</p>
           </div>

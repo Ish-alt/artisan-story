@@ -9,6 +9,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { getItemPublicUrl } from "../data/artisanStore";
+import { PALETTE } from "../data/palette";
 
 function QRCodeCard({ item, product, artisan, compact = false }) {
   const qrWrapperRef = useRef(null);
@@ -29,16 +30,16 @@ function QRCodeCard({ item, product, artisan, compact = false }) {
     exportCanvas.height = canvas.height + padding * 2 + footerHeight;
 
     const ctx = exportCanvas.getContext("2d");
-    ctx.fillStyle = "#FFFDF9";
+    ctx.fillStyle = PALETTE.cloud;
     ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
 
-    ctx.strokeStyle = "#E5DCCE";
+    ctx.strokeStyle = PALETTE.deepOcean;
     ctx.lineWidth = 2;
     ctx.strokeRect(4, 4, exportCanvas.width - 8, exportCanvas.height - 8);
 
     ctx.drawImage(canvas, padding, padding);
 
-    ctx.fillStyle = "#49352B";
+    ctx.fillStyle = PALETTE.deepOcean;
     ctx.font = "bold 16px Inter, Segoe UI, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(
@@ -47,7 +48,7 @@ function QRCodeCard({ item, product, artisan, compact = false }) {
       canvas.height + padding + 28
     );
 
-    ctx.fillStyle = "#89796D";
+    ctx.fillStyle = PALETTE.deepOcean;
     ctx.font = "12px Inter, Segoe UI, sans-serif";
     ctx.fillText(
       (product?.name || "Handmade Product").slice(0, 34),
@@ -55,7 +56,7 @@ function QRCodeCard({ item, product, artisan, compact = false }) {
       canvas.height + padding + 48
     );
 
-    ctx.fillStyle = "#B76545";
+    ctx.fillStyle = PALETTE.teal;
     ctx.font = "bold 10px Inter, Segoe UI, sans-serif";
     ctx.fillText(
       "SCAN FOR ARTISAN STORY",
@@ -90,8 +91,8 @@ function QRCodeCard({ item, product, artisan, compact = false }) {
         <QRCodeCanvas
           value={publicUrl}
           size={compact ? 136 : 164}
-          bgColor="#FFFDF9"
-          fgColor="#49352B"
+          bgColor={PALETTE.cloud}
+          fgColor={PALETTE.deepOcean}
           level="M"
         />
       </div>

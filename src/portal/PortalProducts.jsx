@@ -36,7 +36,7 @@ function PortalProducts() {
       <div className="content-card">
         {products.length === 0 ? (
           <div className="empty-state-card">
-            <Package size={32} color="#9e8f82" />
+            <Package size={32} color="var(--color-ocean-muted)" />
             <h3>{pp.emptyTitle}</h3>
             <p>{pp.emptySub}</p>
             <Link to="/portal/create" className="primary-button">
