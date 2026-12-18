@@ -17,7 +17,6 @@ import { CHART_COLORS } from "../data/analytics";
 const tooltipStyle = {
   background: "#fffdf9",
   border: "1px solid #e6dac9",
-  borderRadius: 10,
   fontSize: 12,
   color: "#49352b",
   boxShadow: "0 8px 24px rgba(73,53,43,0.12)",

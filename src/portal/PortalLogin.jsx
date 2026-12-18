@@ -50,7 +50,7 @@ function PortalLogin() {
         <Link to="/portal" className="portal-brand">
           <div
             className="brand-icon"
-            style={{ width: 38, height: 38, borderRadius: 11 }}
+            style={{ width: 38, height: 38 }}
           >
             <Leaf size={20} />
           </div>
